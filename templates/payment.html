@@ -1,0 +1,33 @@
+<h2>Tuition Payment</h2>
+
+<p>Welcome, <strong>{{ user.full_name }}</strong> ({{ username }})</p>
+<p>Email: {{ user.email }} | Phone: {{ user.phone }} | DOB: {{ user.dob }}</p>
+<p>Account balance: <strong>{{ user.balance }} VND</strong></p>
+
+<a href="/logout">Logout</a>
+
+<hr>
+
+<form id="otpForm" method="post" action="/verify_otp">
+  <label>Student ID</label><br>
+  <input name="student_id" id="student_id" required placeholder="e.g. TDTU001"><br>
+  <button type="button" onclick="sendOTP()">Send OTP</button><br><br>
+
+  <label>Enter OTP</label><br>
+  <input name="otp" id="otp" required><br>
+  <button type="submit">Confirm Payment</button>
+</form>
+
+<script>
+async function sendOTP() {
+  const student_id = document.getElementById("student_id").value;
+  if (!student_id) { alert('Please enter student ID'); return; }
+  const res = await fetch("/send_otp", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: `student_id=${encodeURIComponent(student_id)}`
+  });
+  const data = await res.json();
+  alert(data.message);
+}
+</script>

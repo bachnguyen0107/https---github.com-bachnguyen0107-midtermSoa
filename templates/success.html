@@ -1,0 +1,12 @@
+<h2>✅ Payment Successful!</h2>
+<p>Thank you, <strong>{{ user.full_name }}</strong>. Your tuition has been paid successfully.</p>
+<p>You can view your transactions in your account (demo):</p>
+<ul>
+	{% for t in user.transactions %}
+		<li>Student ID: {{ t.student_id }} — Amount: {{ t.amount }} VND</li>
+	{% else %}
+		<li>No transactions yet.</li>
+	{% endfor %}
+</ul>
+
+<a href="/payment">Back to Payment</a> | <a href="/logout">Logout</a>

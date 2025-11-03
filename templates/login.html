@@ -1,0 +1,16 @@
+<h2>Login</h2>
+{% if error %}
+  <p style="color: red;">{{ error }}</p>
+{% endif %}
+
+<form action="/login" method="post">
+  <label>Username</label><br>
+  <input name="username" placeholder="Username" required><br>
+
+  <label>Password</label><br>
+  <input name="password" placeholder="Password" type="password" required><br>
+
+  <button type="submit">Login</button>
+</form>
+
+<p>Demo user: <strong>admin</strong> / <strong>1234</strong></p>
